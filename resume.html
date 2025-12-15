@@ -1,0 +1,1706 @@
+﻿<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yug Shah - Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gradient-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: moveBackground 20s linear infinite;
+    }
+
+    @keyframes moveBackground {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .floating {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    .card-hover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: 12px;
+      z-index: 0;
+    }
+
+    .card-hover:hover::before {
+      opacity: 1;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+    }
+
+    .skill-badge {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .skill-badge:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .nav-link {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: white;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .project-demo {
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      position: relative;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pulse-hover:hover {
+      animation: pulse 0.6s ease-in-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 5px rgba(102, 126, 234, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.8), 0 0 30px rgba(118, 75, 162, 0.6); }
+    }
+
+    .glow-effect {
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .parallax-section {
+      position: relative;
+      transition: transform 0.1s ease-out;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .rotate-slow {
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .section-visible {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .section-visible.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      transition: width 0.1s ease;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 20px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      transform: translateY(50px) scale(0.9);
+      transition: transform 0.3s ease;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0) scale(1);
+    }
+
+    .project-card-clickable {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .project-card-clickable::after {
+      content: '🔍 Click to expand';
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #667eea;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card-clickable:hover::after {
+      opacity: 1;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- Progress Bar -->
+  <div id="progress-bar" class="progress-bar" style="width: 0%"></div><!-- Navigation -->
+  <nav class="gradient-bg text-white sticky top-0 z-50 shadow-lg">
+   <div class="max-w-6xl mx-auto px-6 py-4">
+    <div class="flex justify-between items-center">
+     <h1 id="nav-name" class="text-2xl font-bold">Yug Shah</h1>
+     <div class="flex gap-6"><a href="#about" class="nav-link hover:text-purple-200">About</a> <a href="#skills" class="nav-link hover:text-purple-200">Skills</a> <a href="#projects" class="nav-link hover:text-purple-200">Projects</a> <a href="#experience" class="nav-link hover:text-purple-200">Experience</a> <a href="#contact" class="nav-link hover:text-purple-200">Contact</a>
+     </div>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <header class="gradient-bg text-white py-32 relative">
+   <div class="max-w-6xl mx-auto px-6 text-center fade-in-up relative z-10">
+    <div class="floating mb-8">
+     <div class="text-8xl mb-4">
+      👨‍💻
+     </div>
+    </div>
+    <h2 id="hero-name" class="text-6xl font-bold mb-4 glow-effect">Yug Shah</h2>
+    <p id="hero-title" class="text-3xl mb-6 text-purple-100 typing-cursor">Computer Engineering Student</p>
+    <p class="text-xl text-purple-100 max-w-2xl mx-auto mb-8">Passionate about AI, Cybersecurity &amp; Machine Learning</p>
+    <div class="flex justify-center gap-4 mt-8"><a href="#projects" class="pulse-hover bg-white text-purple-600 px-8 py-3 rounded-full font-bold hover:bg-purple-100 transition-all">View Projects</a> <a href="#contact" class="pulse-hover border-2 border-white text-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-purple-600 transition-all">Contact Me</a>
+    </div>
+    <div class="flex justify-center gap-6 mt-8"><a href="https://github.com/shahyug07" target="_blank" rel="noopener noreferrer" class="text-white hover:text-purple-200 transition-all transform hover:scale-110">
+      <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24">
+       <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+      </svg></a> <a href="https://www.linkedin.com/in/yug-shah" target="_blank" rel="noopener noreferrer" class="text-white hover:text-purple-200 transition-all transform hover:scale-110">
+      <svg class="w-12 h-12" fill="currentColor" viewbox="0 0 24 24">
+       <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+      </svg></a>
+    </div>
+   </div><!-- Floating decorative elements -->
+   <div class="absolute top-20 left-10 text-6xl opacity-20 rotate-slow">
+    ⚡
+   </div>
+   <div class="absolute bottom-20 right-10 text-6xl opacity-20 rotate-slow" style="animation-delay: -10s;">
+    🚀
+   </div>
+  </header><!-- About Section -->
+  <section id="about" class="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 section-visible">
+   <div class="max-w-6xl mx-auto px-6">
+    <h3 id="about-heading" class="text-4xl font-bold text-gray-800 mb-8 text-center">About Me</h3>
+    <div class="max-w-3xl mx-auto bg-white bg-opacity-80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border-2 border-purple-200">
+     <div class="text-6xl text-center mb-6">
+      🎯
+     </div>
+     <p id="about-description" class="text-lg text-gray-700 leading-relaxed text-center">Highly motivated computer engineering student with a passion for AI, cybersecurity, and machine learning. Seeking entry-level opportunities to leverage technical skills and contribute to innovative projects. I love building software projects in my free time to explore new technologies and solve real-world problems.</p>
+    </div>
+   </div>
+  </section><!-- Skills Section -->
+  <section id="skills" class="py-20 bg-gray-50 section-visible">
+   <div class="max-w-6xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-gray-800 mb-12 text-center">Skills &amp; Languages</h3>
+    <div class="grid md:grid-cols-2 gap-12"><!-- Programming Skills -->
+     <div class="slide-in-left">
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="text-4xl">
+         💻
+        </div>
+        <h4 class="text-2xl font-semibold text-gray-800">Programming</h4>
+       </div>
+       <div class="flex flex-wrap gap-3"><span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">C++</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Python</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Java</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">SQL</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">HTML</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">CSS</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">JavaScript</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Data Structures</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Algorithms</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Linux</span> <span class="skill-badge px-5 py-3 bg-purple-600 text-white rounded-full font-medium shadow-md">Windows</span>
+       </div>
+      </div>
+     </div><!-- Other Skills -->
+     <div class="slide-in-right">
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover">
+       <div class="flex items-center gap-3 mb-6">
+        <div class="text-4xl">
+         🎨
+        </div>
+        <h4 class="text-2xl font-semibold text-gray-800">Creative Skills</h4>
+       </div>
+       <div class="flex flex-wrap gap-3"><span class="skill-badge px-5 py-3 bg-indigo-600 text-white rounded-full font-medium shadow-md">Video Editing</span> <span class="skill-badge px-5 py-3 bg-indigo-600 text-white rounded-full font-medium shadow-md">Photo Editing</span> <span class="skill-badge px-5 py-3 bg-indigo-600 text-white rounded-full font-medium shadow-md">Content Writing</span>
+       </div>
+      </div>
+     </div><!-- Languages -->
+     <div class="slide-in-left md:col-span-2">
+      <div class="bg-white p-8 rounded-2xl shadow-lg card-hover max-w-2xl mx-auto">
+       <div class="flex items-center gap-3 mb-6 justify-center">
+        <div class="text-4xl">
+         🌍
+        </div>
+        <h4 class="text-2xl font-semibold text-gray-800">Languages</h4>
+       </div>
+       <div class="flex flex-wrap gap-3 justify-center"><span class="skill-badge px-5 py-3 bg-teal-600 text-white rounded-full font-medium shadow-md">English</span> <span class="skill-badge px-5 py-3 bg-teal-600 text-white rounded-full font-medium shadow-md">Hindi</span> <span class="skill-badge px-5 py-3 bg-teal-600 text-white rounded-full font-medium shadow-md">Gujarati</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Projects Section -->
+  <section id="projects" class="py-20 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 section-visible">
+   <div class="max-w-6xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-gray-800 mb-12 text-center">Passion Projects</h3>
+    <p class="text-center text-gray-600 mb-12 text-lg">✨ Interactive demos - click to explore! ✨</p>
+    <div class="grid md:grid-cols-2 gap-8"><!-- BMI Calculator Project -->
+     <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden project-card-clickable" onclick="openProjectModal('bmi')">
+      <div class="p-6 bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+       <h4 class="text-2xl font-bold mb-2">⚖️ BMI Calculator</h4>
+       <p class="text-purple-100">Calculate your Body Mass Index with health insights</p>
+      </div>
+      <div class="p-6">
+       <div class="project-demo p-4">
+        <div class="space-y-3 mb-4">
+         <div><label class="text-sm font-medium text-gray-700">Height (cm)</label> <input type="number" placeholder="170" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg">
+         </div>
+         <div><label class="text-sm font-medium text-gray-700">Weight (kg)</label> <input type="number" placeholder="70" class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg">
+         </div>
+        </div><button class="w-full bg-purple-500 text-white px-6 py-3 rounded-lg font-bold">Calculate BMI</button>
+        <div class="mt-4 text-center">
+         <p class="text-gray-400 text-sm">Click to try it out!</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mt-4"><strong>Tech:</strong> HTML, CSS, JavaScript</p>
+      </div>
+     </div><!-- To-Do List Project -->
+     <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden project-card-clickable" onclick="openProjectModal('todo')">
+      <div class="p-6 bg-gradient-to-r from-teal-500 to-cyan-600 text-white">
+       <h4 class="text-2xl font-bold mb-2">✅ Smart To-Do List</h4>
+       <p class="text-teal-100">Task manager with local storage persistence</p>
+      </div>
+      <div class="p-6">
+       <div class="project-demo p-4">
+        <div class="flex gap-2 mb-4"><input type="text" placeholder="Add a new task..." class="flex-1 px-4 py-2 border-2 border-gray-300 rounded-lg"> <button class="bg-teal-500 text-white px-6 py-2 rounded-lg font-bold">Add</button>
+        </div>
+        <div class="space-y-2 max-h-48 overflow-y-auto">
+         <p class="text-gray-400 text-center py-4">Click to try it out!</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mt-4"><strong>Tech:</strong> JavaScript, LocalStorage API</p>
+      </div>
+     </div><!-- RFID Student Management Project -->
+     <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden project-card-clickable" onclick="openProjectModal('rfid')">
+      <div class="p-6 bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+       <h4 class="text-2xl font-bold mb-2">🎓 RFID Student Management</h4>
+       <p class="text-blue-100">Track student attendance with RFID scanning</p>
+      </div>
+      <div class="p-6">
+       <div class="project-demo p-4">
+        <div class="mb-4 text-center">
+         <div class="text-6xl mb-2">
+          📡
+         </div>
+         <p class="text-sm text-gray-600 mb-3">Scan RFID Card</p>
+         <div class="bg-gray-100 p-3 rounded-lg mb-3">
+          <p class="text-xs text-gray-500">Last Scan:</p>
+          <p class="font-mono text-sm">ID: 12345</p>
+         </div>
+        </div><button class="w-full bg-blue-500 text-white px-6 py-3 rounded-lg font-bold">Simulate Scan</button>
+        <div class="mt-3 text-center">
+         <p class="text-gray-400 text-sm">Click to try it out!</p>
+        </div>
+       </div>
+       <p class="text-gray-600 mt-4"><strong>Tech:</strong> JavaScript, LocalStorage, RFID Simulation</p>
+      </div>
+     </div><!-- Timer Project -->
+     <div class="card-hover bg-white rounded-xl shadow-lg overflow-hidden project-card-clickable" onclick="openProjectModal('timer')">
+      <div class="p-6 bg-gradient-to-r from-orange-500 to-amber-600 text-white">
+       <h4 class="text-2xl font-bold mb-2">⏱️ Pomodoro Timer</h4>
+       <p class="text-orange-100">Productivity timer for focused work sessions</p>
+      </div>
+      <div class="p-6">
+       <div class="project-demo p-4">
+        <div class="text-center mb-4">
+         <div class="text-5xl font-bold text-gray-800 mb-4">
+          25:00
+         </div>
+         <div class="flex justify-center gap-2"><button class="bg-green-500 text-white px-6 py-2 rounded-lg font-bold">Start</button> <button class="bg-yellow-500 text-white px-6 py-2 rounded-lg font-bold">Pause</button> <button class="bg-red-500 text-white px-6 py-2 rounded-lg font-bold">Reset</button>
+         </div>
+        </div>
+        <div class="flex justify-center gap-2"><button class="timer-mode-btn bg-orange-100 text-orange-700 px-4 py-2 rounded-lg font-medium">Work (25m)</button> <button class="timer-mode-btn bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-medium">Break (5m)</button>
+        </div>
+       </div>
+       <p class="text-gray-600 mt-4"><strong>Tech:</strong> JavaScript, Timers, DOM Manipulation</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Experience Section -->
+  <section id="experience" class="py-20 bg-gray-50 section-visible">
+   <div class="max-w-6xl mx-auto px-6">
+    <h3 class="text-4xl font-bold text-gray-800 mb-12 text-center">Experience &amp; Education</h3>
+    <div class="grid md:grid-cols-2 gap-8"><!-- Education -->
+     <div class="bg-white rounded-xl shadow-lg p-8 card-hover slide-in-left">
+      <div class="flex items-start gap-4 mb-4">
+       <div class="text-5xl floating">
+        🎓
+       </div>
+       <div>
+        <h4 class="text-2xl font-bold text-gray-800">Silver Oak University</h4>
+        <p class="text-purple-600 font-semibold text-lg">Diploma in Computer Engineering</p>
+        <p class="text-gray-600 mt-2">📅 2023 - 2026 (In Progress)</p>
+        <div class="mt-4 bg-purple-50 p-3 rounded-lg">
+         <p class="text-sm text-purple-700">🎯 Building strong foundations in CS fundamentals</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Internships -->
+     <div class="bg-white rounded-xl shadow-lg p-8 card-hover slide-in-right">
+      <div class="mb-6">
+       <div class="flex items-start gap-4 mb-4">
+        <div class="text-5xl floating" style="animation-delay: 0.5s;">
+         🔐
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-gray-800">Cybersecurity Internship</h4>
+         <p class="text-purple-600 font-semibold">AcmeGrade</p>
+         <p class="text-gray-600">⏱️ 6 Months</p>
+         <div class="mt-2 bg-indigo-50 p-2 rounded-lg">
+          <p class="text-sm text-indigo-700">🛡️ Security protocols &amp; threat analysis</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="border-t pt-6">
+       <div class="flex items-start gap-4">
+        <div class="text-5xl floating" style="animation-delay: 1s;">
+         🐍
+        </div>
+        <div>
+         <h4 class="text-xl font-bold text-gray-800">Python Development Internship</h4>
+         <p class="text-purple-600 font-semibold">creArt</p>
+         <p class="text-gray-600">⏱️ 15 Days</p>
+         <div class="mt-2 bg-teal-50 p-2 rounded-lg">
+          <p class="text-sm text-teal-700">🚀 Hands-on Python programming</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gradient-to-br from-purple-50 via-pink-50 to-rose-50 section-visible">
+   <div class="max-w-4xl mx-auto px-6">
+    <h3 id="contact-heading" class="text-4xl font-bold text-gray-800 mb-12 text-center">Get In Touch</h3>
+    <p class="text-center text-gray-600 mb-12 text-lg">💬 Let's connect and build something amazing together!</p>
+    <div class="grid md:grid-cols-3 gap-8 mb-12"><a href="tel:+919558744369" class="text-center bg-gradient-to-br from-purple-50 to-indigo-50 p-8 rounded-2xl card-hover pulse-hover block hover:shadow-2xl transition-all">
+      <div class="text-6xl mb-4 floating">
+       📱
+      </div><h4 class="font-bold text-gray-800 mb-3 text-xl">Phone</h4><p id="contact-phone" class="text-gray-700 font-medium hover:text-purple-600 transition-colors">+91 9558744369</p><p class="text-xs text-gray-500 mt-2">Click to call</p></a> <a href="mailto:Yugbadal@gmail.com" class="text-center bg-gradient-to-br from-pink-50 to-rose-50 p-8 rounded-2xl card-hover pulse-hover block hover:shadow-2xl transition-all">
+      <div class="text-6xl mb-4 floating" style="animation-delay: 0.3s;">
+       📧
+      </div><h4 class="font-bold text-gray-800 mb-3 text-xl">Email</h4><p id="contact-email" class="text-gray-700 font-medium break-words hover:text-pink-600 transition-colors">Yugbadal@gmail.com</p><p class="text-xs text-gray-500 mt-2">Click to send email</p></a>
+     <div class="text-center bg-gradient-to-br from-teal-50 to-cyan-50 p-8 rounded-2xl card-hover pulse-hover">
+      <div class="text-6xl mb-4 floating" style="animation-delay: 0.6s;">
+       📍
+      </div>
+      <h4 class="font-bold text-gray-800 mb-3 text-xl">Location</h4>
+      <p id="contact-address" class="text-gray-700 font-medium text-sm">G-104 Sachin Tower, Nr IOC Petrol Pump, Satellite, Ahmedabad, Gujarat, India</p>
+     </div>
+    </div><!-- Social Links -->
+    <div class="text-center">
+     <h4 class="text-2xl font-bold text-gray-800 mb-6">Connect on Social Media</h4>
+     <div class="flex justify-center gap-6"><a href="https://github.com/shahyug07" target="_blank" rel="noopener noreferrer" class="group">
+       <div class="bg-gradient-to-br from-gray-700 to-gray-900 p-6 rounded-2xl card-hover transform transition-all">
+        <svg class="w-16 h-16 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+        <p class="text-white font-bold mt-3">GitHub</p>
+        <p class="text-gray-300 text-sm">@shahyug07</p>
+       </div></a> <a href="https://www.linkedin.com/in/yug-shah" target="_blank" rel="noopener noreferrer" class="group">
+       <div class="bg-gradient-to-br from-blue-500 to-blue-700 p-6 rounded-2xl card-hover transform transition-all">
+        <svg class="w-16 h-16 text-white group-hover:scale-110 transition-transform" fill="currentColor" viewbox="0 0 24 24">
+         <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        </svg>
+        <p class="text-white font-bold mt-3">LinkedIn</p>
+        <p class="text-blue-100 text-sm">Yug Shah</p>
+       </div></a>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="gradient-bg text-white py-8">
+   <div class="max-w-6xl mx-auto px-6 text-center">
+    <p class="text-purple-100">© 2025 Yug Shah. Built with passion for software development.</p>
+   </div>
+  </footer><!-- Code Viewer Modal -->
+  <div id="code-modal" class="modal-overlay" onclick="closeCodeModal(event)">
+   <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 1000px;">
+    <div class="p-6 bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+     <div class="flex justify-between items-center">
+      <h3 class="text-2xl font-bold">📝 Source Code</h3>
+      <div class="flex gap-3"><button onclick="copyCode()" class="bg-green-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-green-600 transition-all">📋 Copy Code</button> <button onclick="closeCodeModal(event)" class="text-white text-4xl hover:text-gray-300">×</button>
+      </div>
+     </div>
+    </div>
+    <div class="p-6 bg-gray-50">
+     <pre id="code-display" class="bg-gray-900 text-green-400 p-6 rounded-lg overflow-x-auto text-base font-mono leading-relaxed" style="max-height: 70vh; overflow-y: auto; font-size: 16px; line-height: 1.6;"></pre>
+    </div>
+   </div>
+  </div><!-- Modal Overlays -->
+  <div id="modal-bmi" class="modal-overlay" onclick="closeModal(event, 'bmi')">
+   <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="p-8 bg-gradient-to-r from-purple-500 to-indigo-600 text-white">
+     <div class="flex justify-between items-center">
+      <div>
+       <h3 class="text-3xl font-bold">⚖️ BMI Calculator</h3>
+       <p class="text-purple-100 mt-2">Calculate your Body Mass Index with health insights</p>
+      </div>
+      <div class="flex gap-3 items-start"><button onclick="viewCode('bmi')" class="bg-white text-purple-600 px-4 py-2 rounded-lg font-bold hover:bg-purple-100 transition-all">👨‍💻 View Code</button> <button onclick="closeModal(event, 'bmi')" class="text-white text-4xl hover:text-purple-200">×</button>
+      </div>
+     </div>
+    </div>
+    <div class="p-8">
+     <div class="space-y-4 mb-6">
+      <div><label class="block text-sm font-bold text-gray-700 mb-2">Height (cm)</label> <input type="number" id="bmi-height" placeholder="170" class="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+      </div>
+      <div><label class="block text-sm font-bold text-gray-700 mb-2">Weight (kg)</label> <input type="number" id="bmi-weight" placeholder="70" class="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-purple-500">
+      </div>
+     </div><button onclick="calculateBMI()" class="w-full bg-purple-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-purple-600 mb-6">Calculate BMI</button>
+     <div id="bmi-result" class="hidden">
+      <div class="bg-gradient-to-r from-purple-50 to-indigo-50 p-6 rounded-lg border-2 border-purple-200">
+       <div class="text-center mb-4">
+        <p class="text-gray-600 text-sm font-medium">Your BMI</p>
+        <p id="bmi-value" class="text-5xl font-bold text-purple-600 my-2">0</p>
+        <p id="bmi-category" class="text-xl font-semibold text-gray-800">Normal</p>
+       </div>
+       <div id="bmi-bar" class="h-4 bg-gray-200 rounded-full overflow-hidden mb-4">
+        <div id="bmi-indicator" class="h-full bg-green-500 transition-all duration-500" style="width: 0%"></div>
+       </div>
+       <div class="text-sm text-gray-600 space-y-1">
+        <p>📊 <strong>Underweight:</strong> BMI &lt; 18.5</p>
+        <p>✅ <strong>Normal:</strong> BMI 18.5 - 24.9</p>
+        <p>⚠️ <strong>Overweight:</strong> BMI 25 - 29.9</p>
+        <p>🔴 <strong>Obese:</strong> BMI ≥ 30</p>
+       </div>
+      </div>
+     </div>
+     <div class="mt-6 bg-purple-50 p-4 rounded-lg">
+      <p class="text-gray-700"><strong>Features:</strong> BMI calculation, health category classification, visual indicator</p>
+      <p class="text-gray-600 mt-2"><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Health Metrics</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="modal-todo" class="modal-overlay" onclick="closeModal(event, 'todo')">
+   <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="p-8 bg-gradient-to-r from-teal-500 to-cyan-600 text-white">
+     <div class="flex justify-between items-center">
+      <div>
+       <h3 class="text-3xl font-bold">✅ Smart To-Do List</h3>
+       <p class="text-teal-100 mt-2">Task manager with local storage persistence</p>
+      </div>
+      <div class="flex gap-3 items-start"><button onclick="viewCode('todo')" class="bg-white text-teal-600 px-4 py-2 rounded-lg font-bold hover:bg-teal-100 transition-all">👨‍💻 View Code</button> <button onclick="closeModal(event, 'todo')" class="text-white text-4xl hover:text-teal-200">×</button>
+      </div>
+     </div>
+    </div>
+    <div class="p-8">
+     <div class="flex gap-3 mb-6"><input type="text" id="todo-input" placeholder="Add a new task..." class="flex-1 px-6 py-4 text-lg border-2 border-gray-300 rounded-lg focus:outline-none focus:border-teal-500"> <button onclick="addTodo()" class="bg-teal-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-teal-600">Add</button>
+     </div>
+     <div id="todo-list" class="space-y-3 max-h-96 overflow-y-auto"><!-- Todos will be added here -->
+     </div>
+     <div class="mt-6 bg-teal-50 p-4 rounded-lg">
+      <p class="text-gray-700"><strong>Features:</strong> Add, complete, and delete tasks. Data persists in browser storage!</p>
+      <p class="text-gray-600 mt-2"><strong>Tech Stack:</strong> JavaScript, LocalStorage API, DOM Manipulation</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="modal-rfid" class="modal-overlay" onclick="closeModal(event, 'rfid')">
+   <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="p-8 bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+     <div class="flex justify-between items-center">
+      <div>
+       <h3 class="text-3xl font-bold">🎓 RFID Student Management System</h3>
+       <p class="text-blue-100 mt-2">Track student attendance with RFID scanning</p>
+      </div>
+      <div class="flex gap-3 items-start"><button onclick="viewCode('rfid')" class="bg-white text-blue-600 px-4 py-2 rounded-lg font-bold hover:bg-blue-100 transition-all">👨‍💻 View Code</button> <button onclick="closeModal(event, 'rfid')" class="text-white text-4xl hover:text-blue-200">×</button>
+      </div>
+     </div>
+    </div>
+    <div class="p-8">
+     <div class="grid md:grid-cols-2 gap-6 mb-6"><!-- RFID Scanner Section -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl">
+       <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">📡 RFID Scanner</h4>
+       <div class="text-center mb-4">
+        <div id="rfid-scanner-icon" class="text-8xl mb-3">
+         📡
+        </div>
+        <p class="text-sm text-gray-600 mb-3">Ready to scan</p>
+       </div><button onclick="simulateRFIDScan()" class="w-full bg-blue-500 text-white px-6 py-4 rounded-lg font-bold text-lg hover:bg-blue-600 mb-3">🔍 Simulate RFID Scan</button>
+       <div id="scan-result" class="bg-white p-4 rounded-lg border-2 border-blue-200 hidden">
+        <p class="text-sm text-gray-600 mb-1">Scanned:</p>
+        <p id="scanned-student" class="font-bold text-lg text-blue-600"></p>
+        <p id="scan-time" class="text-xs text-gray-500 mt-1"></p>
+       </div>
+      </div><!-- Student Registration -->
+      <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl">
+       <h4 class="text-xl font-bold text-gray-800 mb-4 text-center">➕ Register Student</h4>
+       <div class="space-y-3"><input type="text" id="student-name" placeholder="Student Name" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"> <input type="text" id="student-id" placeholder="Student ID" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"> <input type="text" id="rfid-card" placeholder="RFID Card Number" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"> <button onclick="registerStudent()" class="w-full bg-purple-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-purple-600">Register</button>
+       </div>
+      </div>
+     </div><!-- Student List -->
+     <div class="bg-gray-50 p-6 rounded-xl">
+      <h4 class="text-xl font-bold text-gray-800 mb-4">👥 Registered Students</h4>
+      <div id="student-list" class="space-y-2 max-h-64 overflow-y-auto"><!-- Students will appear here -->
+      </div>
+     </div><!-- Attendance Log -->
+     <div class="bg-green-50 p-6 rounded-xl mt-6">
+      <h4 class="text-xl font-bold text-gray-800 mb-4">📋 Today's Attendance Log</h4>
+      <div id="attendance-log" class="space-y-2 max-h-48 overflow-y-auto"><!-- Attendance records will appear here -->
+      </div>
+     </div>
+     <div class="mt-6 bg-blue-50 p-4 rounded-lg">
+      <p class="text-gray-700"><strong>Features:</strong> RFID simulation, student registration, attendance tracking, real-time logging</p>
+      <p class="text-gray-600 mt-2"><strong>Tech Stack:</strong> JavaScript, LocalStorage API, DOM Manipulation, Date/Time handling</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="modal-timer" class="modal-overlay" onclick="closeModal(event, 'timer')">
+   <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="p-8 bg-gradient-to-r from-orange-500 to-amber-600 text-white">
+     <div class="flex justify-between items-center">
+      <div>
+       <h3 class="text-3xl font-bold">⏱️ Pomodoro Timer</h3>
+       <p class="text-orange-100 mt-2">Productivity timer for focused work sessions</p>
+      </div>
+      <div class="flex gap-3 items-start"><button onclick="viewCode('timer')" class="bg-white text-orange-600 px-4 py-2 rounded-lg font-bold hover:bg-orange-100 transition-all">👨‍💻 View Code</button> <button onclick="closeModal(event, 'timer')" class="text-white text-4xl hover:text-orange-200">×</button>
+      </div>
+     </div>
+    </div>
+    <div class="p-8">
+     <div class="text-center mb-8">
+      <div id="timer-display" class="text-7xl font-bold text-gray-800 mb-8">
+       25:00
+      </div>
+      <div class="flex justify-center gap-4 mb-6"><button onclick="startTimer()" class="bg-green-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-600">▶ Start</button> <button onclick="pauseTimer()" class="bg-yellow-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-600">⏸ Pause</button> <button onclick="resetTimer()" class="bg-red-500 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-red-600">↻ Reset</button>
+      </div>
+      <div class="flex justify-center gap-4"><button onclick="setTimerMode('work')" class="timer-mode-btn bg-orange-100 text-orange-700 px-6 py-3 rounded-lg font-medium text-lg hover:bg-orange-200">💼 Work (25m)</button> <button onclick="setTimerMode('break')" class="timer-mode-btn bg-blue-100 text-blue-700 px-6 py-3 rounded-lg font-medium text-lg hover:bg-blue-200">☕ Break (5m)</button>
+      </div>
+     </div>
+     <div class="mt-6 bg-orange-50 p-4 rounded-lg">
+      <p class="text-gray-700"><strong>Features:</strong> 25-minute work sessions, 5-minute breaks, start/pause/reset controls</p>
+      <p class="text-gray-600 mt-2"><strong>Tech Stack:</strong> JavaScript, setInterval API, DOM Manipulation</p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Modal functionality
+    function openProjectModal(projectName) {
+      const modal = document.getElementById('modal-' + projectName);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        
+        // Initialize project-specific functionality when modal opens
+        if (projectName === 'todo') {
+          renderTodos();
+        } else if (projectName === 'rfid') {
+          renderStudentList();
+          renderAttendanceLog();
+        } else if (projectName === 'timer') {
+          updateTimerDisplay();
+        } else if (projectName === 'bmi') {
+          document.getElementById('bmi-result').classList.add('hidden');
+          document.getElementById('bmi-height').value = '';
+          document.getElementById('bmi-weight').value = '';
+        }
+      }
+    }
+
+    function closeModal(event, projectName) {
+      event.stopPropagation();
+      const modal = document.getElementById('modal-' + projectName);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        
+        // Clean up timer if closing timer modal
+        if (projectName === 'timer') {
+          pauseTimer();
+        }
+      }
+    }
+
+    // Code viewing functionality
+    const projectCodes = {
+      bmi: `/**
+ * BMI Calculator - Body Mass Index Calculator
+ * Features: BMI calculation, health category, visual feedback
+ * Tech Stack: JavaScript, DOM Manipulation, Health Metrics
+ * 
+ * BMI Formula: weight (kg) / (height (m))²
+ * Categories: Underweight (<18.5), Normal (18.5-24.9), 
+ *             Overweight (25-29.9), Obese (≥30)
+ */
+
+class BMICalculator {
+  constructor() {
+    this.heightInput = null;
+    this.weightInput = null;
+    this.resultDiv = null;
+    this.bmiValue = null;
+    this.bmiCategory = null;
+    this.bmiIndicator = null;
+  }
+
+  initialize() {
+    this.heightInput = document.getElementById('bmi-height');
+    this.weightInput = document.getElementById('bmi-weight');
+    this.resultDiv = document.getElementById('bmi-result');
+    this.bmiValue = document.getElementById('bmi-value');
+    this.bmiCategory = document.getElementById('bmi-category');
+    this.bmiIndicator = document.getElementById('bmi-indicator');
+  }
+
+  calculate() {
+    const height = parseFloat(this.heightInput.value);
+    const weight = parseFloat(this.weightInput.value);
+
+    // Validation
+    if (!height || !weight || height <= 0 || weight <= 0) {
+      this.showError('Please enter valid height and weight values');
+      return;
+    }
+
+    if (height > 300 || weight > 500) {
+      this.showError('Please enter realistic values');
+      return;
+    }
+
+    // Calculate BMI
+    const heightInMeters = height / 100;
+    const bmi = weight / (heightInMeters * heightInMeters);
+    
+    this.displayResult(bmi);
+  }
+
+  displayResult(bmi) {
+    const bmiRounded = bmi.toFixed(1);
+    let category = '';
+    let color = '';
+    let percentage = 0;
+
+    // Determine category and color
+    if (bmi < 18.5) {
+      category = 'Underweight';
+      color = '#3b82f6'; // Blue
+      percentage = (bmi / 18.5) * 25;
+    } else if (bmi >= 18.5 && bmi < 25) {
+      category = 'Normal Weight';
+      color = '#10b981'; // Green
+      percentage = 25 + ((bmi - 18.5) / 6.5) * 25;
+    } else if (bmi >= 25 && bmi < 30) {
+      category = 'Overweight';
+      color = '#f59e0b'; // Orange
+      percentage = 50 + ((bmi - 25) / 5) * 25;
+    } else {
+      category = 'Obese';
+      color = '#ef4444'; // Red
+      percentage = 75 + Math.min(((bmi - 30) / 10) * 25, 25);
+    }
+
+    // Update UI
+    this.bmiValue.textContent = bmiRounded;
+    this.bmiCategory.textContent = category;
+    this.bmiCategory.style.color = color;
+    this.bmiIndicator.style.width = percentage + '%';
+    this.bmiIndicator.style.backgroundColor = color;
+    this.resultDiv.classList.remove('hidden');
+  }
+
+  showError(message) {
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.className = 
+      'fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+  }
+}
+
+// Initialize BMI Calculator
+const bmiCalculator = new BMICalculator();
+bmiCalculator.initialize();`,
+      todo: `/**
+ * Smart To-Do List Application
+ * Features: Add, complete, delete tasks with localStorage persistence
+ * Tech Stack: JavaScript, LocalStorage API, DOM Manipulation
+ */
+
+class TodoApp {
+  constructor() {
+    this.todos = JSON.parse(localStorage.getItem('todos') || '[]');
+    this.listElement = null;
+    this.inputElement = null;
+  }
+
+  initialize() {
+    this.listElement = document.getElementById('todo-list');
+    this.inputElement = document.getElementById('todo-input');
+    this.render();
+  }
+
+  render() {
+    if (this.todos.length === 0) {
+      this.listElement.innerHTML = 
+        '<p class="text-gray-400 text-center py-4">No tasks yet. Add one above!</p>';
+      return;
+    }
+    
+    this.listElement.innerHTML = this.todos.map((todo, index) => \`
+      <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-lg hover:bg-gray-100 transition-colors">
+        <input type="checkbox" 
+               \${todo.done ? 'checked' : ''} 
+               onchange="todoApp.toggle(\${index})" 
+               class="w-5 h-5 text-teal-500 cursor-pointer">
+        <span class="\${todo.done ? 'line-through text-gray-400' : 'text-gray-800'} flex-1">
+          \${this.escapeHtml(todo.text)}
+        </span>
+        <button onclick="todoApp.delete(\${index})" 
+                class="text-red-500 hover:text-red-700 font-bold px-2">
+          ✕
+        </button>
+      </div>
+    \`).join('');
+  }
+
+  add() {
+    const text = this.inputElement.value.trim();
+    if (text) {
+      this.todos.push({ 
+        text, 
+        done: false, 
+        createdAt: new Date().toISOString() 
+      });
+      this.save();
+      this.inputElement.value = '';
+      this.render();
+    }
+  }
+
+  toggle(index) {
+    this.todos[index].done = !this.todos[index].done;
+    this.save();
+    this.render();
+  }
+
+  delete(index) {
+    this.todos.splice(index, 1);
+    this.save();
+    this.render();
+  }
+
+  save() {
+    localStorage.setItem('todos', JSON.stringify(this.todos));
+  }
+
+  escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+}
+
+// Initialize app
+const todoApp = new TodoApp();
+todoApp.initialize();`,
+      rfid: `/**
+ * RFID Student Management System
+ * Features: Student registration, RFID scanning simulation, attendance tracking
+ * Tech Stack: JavaScript, LocalStorage API, DOM Manipulation
+ * 
+ * Simulates an RFID-based attendance system for educational institutions
+ */
+
+class RFIDStudentManagement {
+  constructor() {
+    this.students = JSON.parse(localStorage.getItem('rfidStudents') || '[]');
+    this.attendance = JSON.parse(localStorage.getItem('rfidAttendance') || '[]');
+  }
+
+  // Register a new student
+  registerStudent(name, studentId, rfidCard) {
+    // Validation
+    if (!name || !studentId || !rfidCard) {
+      this.showNotification('Please fill all fields', 'error');
+      return false;
+    }
+
+    // Check for duplicate RFID card
+    if (this.students.some(s => s.rfidCard === rfidCard)) {
+      this.showNotification('RFID card already registered', 'error');
+      return false;
+    }
+
+    // Check for duplicate student ID
+    if (this.students.some(s => s.studentId === studentId)) {
+      this.showNotification('Student ID already exists', 'error');
+      return false;
+    }
+
+    // Add student
+    const student = {
+      name,
+      studentId,
+      rfidCard,
+      registeredAt: new Date().toISOString()
+    };
+
+    this.students.push(student);
+    this.saveStudents();
+    this.showNotification(\`\${name} registered successfully!\`, 'success');
+    return true;
+  }
+
+  // Simulate RFID scan
+  scanRFID() {
+    if (this.students.length === 0) {
+      this.showNotification('No students registered yet', 'error');
+      return null;
+    }
+
+    // Randomly select a student to simulate scan
+    const randomStudent = this.students[
+      Math.floor(Math.random() * this.students.length)
+    ];
+
+    // Record attendance
+    const attendanceRecord = {
+      studentId: randomStudent.studentId,
+      name: randomStudent.name,
+      rfidCard: randomStudent.rfidCard,
+      timestamp: new Date().toISOString(),
+      date: new Date().toLocaleDateString()
+    };
+
+    this.attendance.push(attendanceRecord);
+    this.saveAttendance();
+
+    return attendanceRecord;
+  }
+
+  // Get today's attendance
+  getTodayAttendance() {
+    const today = new Date().toLocaleDateString();
+    return this.attendance.filter(record => record.date === today);
+  }
+
+  // Save to localStorage
+  saveStudents() {
+    localStorage.setItem('rfidStudents', JSON.stringify(this.students));
+  }
+
+  saveAttendance() {
+    localStorage.setItem('rfidAttendance', JSON.stringify(this.attendance));
+  }
+
+  // Get all students
+  getAllStudents() {
+    return this.students;
+  }
+
+  // Delete student
+  deleteStudent(studentId) {
+    this.students = this.students.filter(s => s.studentId !== studentId);
+    this.saveStudents();
+    this.showNotification('Student removed', 'success');
+  }
+
+  // Show notification
+  showNotification(message, type = 'success') {
+    const bgColor = type === 'error' ? 'bg-red-500' : 'bg-green-500';
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.className = 
+      \`fixed top-4 right-4 \${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50\`;
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+  }
+
+  // Format timestamp for display
+  formatTime(isoString) {
+    const date = new Date(isoString);
+    return date.toLocaleTimeString('en-US', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      second: '2-digit'
+    });
+  }
+}
+
+// Initialize RFID system
+const rfidSystem = new RFIDStudentManagement();`,
+      timer: `/**
+ * Pomodoro Timer Application
+ * Features: 25-min work sessions, 5-min breaks, pause/resume
+ * Tech Stack: JavaScript, setInterval API, DOM Manipulation
+ * 
+ * Pomodoro Technique: Work for 25 minutes, break for 5 minutes
+ */
+
+class PomodoroTimer {
+  constructor() {
+    this.interval = null;
+    this.timeLeft = 25 * 60; // 25 minutes in seconds
+    this.mode = 'work';
+    this.displayElement = null;
+  }
+
+  initialize() {
+    this.displayElement = document.getElementById('timer-display');
+    this.updateDisplay();
+  }
+
+  updateDisplay() {
+    const minutes = Math.floor(this.timeLeft / 60);
+    const seconds = this.timeLeft % 60;
+    this.displayElement.textContent = 
+      \`\${minutes.toString().padStart(2, '0')}:\${seconds.toString().padStart(2, '0')}\`;
+  }
+
+  start() {
+    if (this.interval) return; // Already running
+    
+    this.interval = setInterval(() => {
+      this.timeLeft--;
+      this.updateDisplay();
+      
+      if (this.timeLeft <= 0) {
+        this.pause();
+        this.onComplete();
+      }
+    }, 1000);
+  }
+
+  pause() {
+    clearInterval(this.interval);
+    this.interval = null;
+  }
+
+  reset() {
+    this.pause();
+    this.timeLeft = this.mode === 'work' ? 25 * 60 : 5 * 60;
+    this.updateDisplay();
+  }
+
+  setMode(mode) {
+    this.pause();
+    this.mode = mode;
+    this.timeLeft = mode === 'work' ? 25 * 60 : 5 * 60;
+    this.updateDisplay();
+  }
+
+  onComplete() {
+    const message = this.mode === 'work' 
+      ? '🎉 Work session complete! Take a break.' 
+      : '✅ Break over! Ready to work?';
+    
+    this.showNotification(message);
+  }
+
+  showNotification(message) {
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.className = 
+      'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+  }
+}
+
+// Initialize timer
+const pomodoroTimer = new PomodoroTimer();
+pomodoroTimer.initialize();`
+    };
+
+    function viewCode(projectName) {
+      const codeContent = projectCodes[projectName];
+      const codeModal = document.getElementById('code-modal');
+      const codeDisplay = document.getElementById('code-display');
+      
+      codeDisplay.textContent = codeContent;
+      codeModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCodeModal(event) {
+      if (event) event.stopPropagation();
+      const codeModal = document.getElementById('code-modal');
+      codeModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function copyCode() {
+      const codeDisplay = document.getElementById('code-display');
+      navigator.clipboard.writeText(codeDisplay.textContent).then(() => {
+        const btn = event.target;
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        btn.style.backgroundColor = '#10b981';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.backgroundColor = '';
+        }, 2000);
+      });
+    }
+
+    // BMI Calculator functionality
+    function calculateBMI() {
+      const height = parseFloat(document.getElementById('bmi-height').value);
+      const weight = parseFloat(document.getElementById('bmi-weight').value);
+      
+      if (!height || !weight || height <= 0 || weight <= 0) {
+        showNotification('Please enter valid height and weight values', 'error');
+        return;
+      }
+      
+      if (height > 300 || weight > 500) {
+        showNotification('Please enter realistic values', 'error');
+        return;
+      }
+      
+      const heightInMeters = height / 100;
+      const bmi = weight / (heightInMeters * heightInMeters);
+      const bmiRounded = bmi.toFixed(1);
+      
+      let category = '';
+      let color = '';
+      let percentage = 0;
+      
+      if (bmi < 18.5) {
+        category = 'Underweight';
+        color = '#3b82f6';
+        percentage = (bmi / 18.5) * 25;
+      } else if (bmi >= 18.5 && bmi < 25) {
+        category = 'Normal Weight ✅';
+        color = '#10b981';
+        percentage = 25 + ((bmi - 18.5) / 6.5) * 25;
+      } else if (bmi >= 25 && bmi < 30) {
+        category = 'Overweight ⚠️';
+        color = '#f59e0b';
+        percentage = 50 + ((bmi - 25) / 5) * 25;
+      } else {
+        category = 'Obese 🔴';
+        color = '#ef4444';
+        percentage = 75 + Math.min(((bmi - 30) / 10) * 25, 25);
+      }
+      
+      document.getElementById('bmi-value').textContent = bmiRounded;
+      document.getElementById('bmi-category').textContent = category;
+      document.getElementById('bmi-category').style.color = color;
+      document.getElementById('bmi-indicator').style.width = percentage + '%';
+      document.getElementById('bmi-indicator').style.backgroundColor = color;
+      document.getElementById('bmi-result').classList.remove('hidden');
+    }
+    
+    function showNotification(message, type = 'success') {
+      const bgColor = type === 'error' ? 'bg-red-500' : 'bg-green-500';
+      const notification = document.createElement('div');
+      notification.textContent = message;
+      notification.className = `fixed top-4 right-4 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg z-50`;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 3000);
+    }
+
+    // To-Do List functionality
+    let todos = JSON.parse(localStorage.getItem('portfolioTodos') || '[]');
+    
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      if (todos.length === 0) {
+        list.innerHTML = '<p class="text-gray-400 text-center py-4">No tasks yet. Add one above!</p>';
+        return;
+      }
+      
+      list.innerHTML = todos.map((todo, index) => `
+        <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-lg">
+          <input type="checkbox" ${todo.done ? 'checked' : ''} onchange="toggleTodo(${index})" class="w-5 h-5 text-teal-500">
+          <span class="${todo.done ? 'line-through text-gray-400' : 'text-gray-800'} flex-1">${todo.text}</span>
+          <button onclick="deleteTodo(${index})" class="text-red-500 hover:text-red-700 font-bold">✕</button>
+        </div>
+      `).join('');
+    }
+    
+    function addTodo() {
+      const input = document.getElementById('todo-input');
+      const text = input.value.trim();
+      if (text) {
+        todos.push({ text, done: false });
+        localStorage.setItem('portfolioTodos', JSON.stringify(todos));
+        input.value = '';
+        renderTodos();
+      }
+    }
+    
+    function toggleTodo(index) {
+      todos[index].done = !todos[index].done;
+      localStorage.setItem('portfolioTodos', JSON.stringify(todos));
+      renderTodos();
+    }
+    
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      localStorage.setItem('portfolioTodos', JSON.stringify(todos));
+      renderTodos();
+    }
+    
+    document.getElementById('todo-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTodo();
+    });
+
+    // RFID Student Management System
+    let rfidStudents = JSON.parse(localStorage.getItem('rfidStudents') || '[]');
+    let rfidAttendance = JSON.parse(localStorage.getItem('rfidAttendance') || '[]');
+    
+    function registerStudent() {
+      const name = document.getElementById('student-name').value.trim();
+      const studentId = document.getElementById('student-id').value.trim();
+      const rfidCard = document.getElementById('rfid-card').value.trim();
+      
+      if (!name || !studentId || !rfidCard) {
+        showNotification('Please fill all fields', 'error');
+        return;
+      }
+      
+      if (rfidStudents.some(s => s.rfidCard === rfidCard)) {
+        showNotification('RFID card already registered', 'error');
+        return;
+      }
+      
+      if (rfidStudents.some(s => s.studentId === studentId)) {
+        showNotification('Student ID already exists', 'error');
+        return;
+      }
+      
+      rfidStudents.push({
+        name,
+        studentId,
+        rfidCard,
+        registeredAt: new Date().toISOString()
+      });
+      
+      localStorage.setItem('rfidStudents', JSON.stringify(rfidStudents));
+      
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-id').value = '';
+      document.getElementById('rfid-card').value = '';
+      
+      renderStudentList();
+      showNotification(`${name} registered successfully!`, 'success');
+    }
+    
+    function renderStudentList() {
+      const list = document.getElementById('student-list');
+      if (rfidStudents.length === 0) {
+        list.innerHTML = '<p class="text-gray-400 text-center py-4">No students registered yet</p>';
+        return;
+      }
+      
+      list.innerHTML = rfidStudents.map((student, index) => `
+        <div class="flex items-center justify-between bg-white p-4 rounded-lg border-2 border-gray-200 hover:border-blue-300 transition-all">
+          <div class="flex-1">
+            <p class="font-bold text-gray-800">${student.name}</p>
+            <p class="text-sm text-gray-600">ID: ${student.studentId} | RFID: ${student.rfidCard}</p>
+          </div>
+          <button onclick="deleteStudent('${student.studentId}')" class="text-red-500 hover:text-red-700 font-bold px-3 py-1 rounded hover:bg-red-50">Delete</button>
+        </div>
+      `).join('');
+    }
+    
+    function deleteStudent(studentId) {
+      rfidStudents = rfidStudents.filter(s => s.studentId !== studentId);
+      localStorage.setItem('rfidStudents', JSON.stringify(rfidStudents));
+      renderStudentList();
+      showNotification('Student removed', 'success');
+    }
+    
+    function simulateRFIDScan() {
+      if (rfidStudents.length === 0) {
+        showNotification('No students registered yet. Please register students first.', 'error');
+        return;
+      }
+      
+      const scannerIcon = document.getElementById('rfid-scanner-icon');
+      scannerIcon.textContent = '🔄';
+      scannerIcon.style.animation = 'spin 1s linear';
+      
+      setTimeout(() => {
+        const randomStudent = rfidStudents[Math.floor(Math.random() * rfidStudents.length)];
+        
+        const attendanceRecord = {
+          studentId: randomStudent.studentId,
+          name: randomStudent.name,
+          rfidCard: randomStudent.rfidCard,
+          timestamp: new Date().toISOString(),
+          date: new Date().toLocaleDateString()
+        };
+        
+        rfidAttendance.push(attendanceRecord);
+        localStorage.setItem('rfidAttendance', JSON.stringify(rfidAttendance));
+        
+        document.getElementById('scanned-student').textContent = `${randomStudent.name} (ID: ${randomStudent.studentId})`;
+        document.getElementById('scan-time').textContent = `Scanned at: ${new Date().toLocaleTimeString()}`;
+        document.getElementById('scan-result').classList.remove('hidden');
+        
+        scannerIcon.textContent = '✅';
+        scannerIcon.style.animation = '';
+        
+        setTimeout(() => {
+          scannerIcon.textContent = '📡';
+        }, 2000);
+        
+        renderAttendanceLog();
+        showNotification(`Attendance recorded for ${randomStudent.name}`, 'success');
+      }, 1000);
+    }
+    
+    function renderAttendanceLog() {
+      const log = document.getElementById('attendance-log');
+      const today = new Date().toLocaleDateString();
+      const todayAttendance = rfidAttendance.filter(record => record.date === today);
+      
+      if (todayAttendance.length === 0) {
+        log.innerHTML = '<p class="text-gray-400 text-center py-4">No attendance records for today</p>';
+        return;
+      }
+      
+      log.innerHTML = todayAttendance.reverse().map(record => {
+        const time = new Date(record.timestamp).toLocaleTimeString();
+        return `
+          <div class="flex items-center justify-between bg-white p-3 rounded-lg border-2 border-green-200">
+            <div>
+              <p class="font-bold text-gray-800">${record.name}</p>
+              <p class="text-xs text-gray-600">ID: ${record.studentId}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-medium text-green-600">${time}</p>
+              <p class="text-xs text-gray-500">✓ Present</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Timer functionality
+    let timerInterval = null;
+    let timeLeft = 25 * 60;
+    let timerMode = 'work';
+    
+    function updateTimerDisplay() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      document.getElementById('timer-display').textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }
+    
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          pauseTimer();
+          const msg = document.createElement('div');
+          msg.textContent = timerMode === 'work' ? '�� Work session complete! Take a break.' : '✅ Break over! Ready to work?';
+          msg.className = 'fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50';
+          document.body.appendChild(msg);
+          setTimeout(() => msg.remove(), 3000);
+        }
+      }, 1000);
+    }
+    
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    
+    function resetTimer() {
+      pauseTimer();
+      timeLeft = timerMode === 'work' ? 25 * 60 : 5 * 60;
+      updateTimerDisplay();
+    }
+    
+    function setTimerMode(mode) {
+      pauseTimer();
+      timerMode = mode;
+      timeLeft = mode === 'work' ? 25 * 60 : 5 * 60;
+      updateTimerDisplay();
+    }
+
+    // Initialize
+    renderTodos();
+    renderStudentList();
+    renderAttendanceLog();
+    updateTimerDisplay();
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight - windowHeight;
+      const scrolled = window.scrollY;
+      const progress = (scrolled / documentHeight) * 100;
+      document.getElementById('progress-bar').style.width = progress + '%';
+    });
+
+    // Intersection Observer for section animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section-visible').forEach(section => {
+      observer.observe(section);
+    });
+
+    // Parallax effect on hero section
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const hero = document.querySelector('header');
+      if (hero && scrolled < window.innerHeight) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        hero.style.opacity = 1 - (scrolled / window.innerHeight);
+      }
+    });
+
+    // Add click effect to skill badges
+    document.querySelectorAll('.skill-badge').forEach(badge => {
+      badge.addEventListener('click', function() {
+        this.style.transform = 'scale(1.2) rotate(10deg)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 300);
+      });
+    });
+
+    // Element SDK Configuration
+    const defaultConfig = {
+      background_color: '#667eea',
+      surface_color: '#ffffff',
+      text_color: '#1f2937',
+      primary_action_color: '#8b5cf6',
+      secondary_action_color: '#14b8a6',
+      font_family: 'system-ui',
+      font_size: 16,
+      main_name: 'Yug Shah',
+      main_title: 'Computer Engineering Student',
+      about_heading: 'About Me',
+      about_text: 'Highly motivated computer engineering student with a passion for AI, cybersecurity, and machine learning. Seeking entry-level opportunities to leverage technical skills and contribute to innovative projects. I love building software projects in my free time to explore new technologies and solve real-world problems.',
+      contact_heading: 'Get In Touch',
+      phone_number: '+91 9558744369',
+      email_address: 'Yugbadal@gmail.com',
+      address_text: 'G-104 Sachin Tower, Nr IOC Petrol Pump, Satellite, Ahmedabad, Gujarat, India'
+    };
+
+    async function onConfigChange(config) {
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+
+      // Apply background color to gradient sections
+      const gradientElements = document.querySelectorAll('.gradient-bg');
+      gradientElements.forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${bgColor} 0%, ${primaryColor} 100%)`;
+      });
+
+      // Apply surface color to cards and white sections
+      const surfaceElements = document.querySelectorAll('.bg-white, .card-hover');
+      surfaceElements.forEach(el => {
+        el.style.backgroundColor = surfaceColor;
+      });
+
+      // Apply text color
+      const textElements = document.querySelectorAll('.text-gray-800, .text-gray-700, .text-gray-600');
+      textElements.forEach(el => {
+        el.style.color = textColor;
+      });
+
+      // Apply primary action color to buttons and badges
+      const primaryElements = document.querySelectorAll('.bg-purple-600, .bg-purple-500, .skill-badge');
+      primaryElements.forEach(el => {
+        el.style.backgroundColor = primaryColor;
+      });
+
+      // Apply secondary action color
+      const secondaryElements = document.querySelectorAll('.bg-teal-600, .bg-teal-500, .bg-indigo-600');
+      secondaryElements.forEach(el => {
+        el.style.backgroundColor = secondaryColor;
+      });
+
+      // Apply font
+      document.body.style.fontFamily = `${fontFamily}, system-ui, -apple-system, sans-serif`;
+
+      // Apply font sizes
+      document.body.style.fontSize = `${fontSize}px`;
+      document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${fontSize * 3.125}px`);
+      document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${fontSize * 2.25}px`);
+      document.querySelectorAll('h4').forEach(el => el.style.fontSize = `${fontSize * 1.5}px`);
+      document.querySelectorAll('p').forEach(el => el.style.fontSize = `${fontSize * 1.125}px`);
+
+      // Update text content
+      document.getElementById('nav-name').textContent = config.main_name || defaultConfig.main_name;
+      document.getElementById('hero-name').textContent = config.main_name || defaultConfig.main_name;
+      document.getElementById('hero-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('about-heading').textContent = config.about_heading || defaultConfig.about_heading;
+      document.getElementById('about-description').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('contact-heading').textContent = config.contact_heading || defaultConfig.contact_heading;
+      document.getElementById('contact-phone').textContent = config.phone_number || defaultConfig.phone_number;
+      document.getElementById('contact-email').textContent = config.email_address || defaultConfig.email_address;
+      document.getElementById('contact-address').textContent = config.address_text || defaultConfig.address_text;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_name', config.main_name || defaultConfig.main_name],
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['about_heading', config.about_heading || defaultConfig.about_heading],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['contact_heading', config.contact_heading || defaultConfig.contact_heading],
+        ['phone_number', config.phone_number || defaultConfig.phone_number],
+        ['email_address', config.email_address || defaultConfig.email_address],
+        ['address_text', config.address_text || defaultConfig.address_text]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a4834c1901ca9b7',t:'MTc2NDE0NzczOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
